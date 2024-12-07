@@ -15,7 +15,12 @@ const UserAccountScreen: React.FC<Prop> = ({navigation}) => {
       <View style={styles.navigationWrapper}>
         <TouchableOpacity
           style={styles.navigationButton}
-          onPress={() => navigation.navigate('Profile', {id: 'UserID'})}>
+          onPress={() =>
+            navigation.getParent()?.navigate('UserStack', {
+              screen: 'Profile',
+              params: {id: Math.floor(Math.random() * (100 - 10 + 1)) + 10},
+            })
+          }>
           <Text style={{color: colors.text}}>Profile</Text>
         </TouchableOpacity>
       </View>

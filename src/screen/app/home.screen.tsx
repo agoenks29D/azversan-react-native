@@ -2,11 +2,11 @@ import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import {useTheme} from '@react-navigation/native';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {AppStackParams} from '@/stack/app.stack';
+import {BottomTabNavigatorParams} from '@/stack/bottom-tab.stack';
 import {useAppDispatch} from '@/hook/redux';
 import appSlice from '@/state/app.slice';
 
-type Prop = NativeStackScreenProps<AppStackParams, 'Home'>;
+type Prop = NativeStackScreenProps<BottomTabNavigatorParams, 'Home'>;
 
 const HomeScreen: React.FC<Prop> = ({navigation}) => {
   const {colors} = useTheme();
@@ -19,7 +19,7 @@ const HomeScreen: React.FC<Prop> = ({navigation}) => {
       <View style={styles.navigationWrapper}>
         <TouchableOpacity
           style={styles.navigationButton}
-          onPress={() => navigation.navigate('UserStack', {screen: 'Account'})}>
+          onPress={() => navigation.navigate('Account')}>
           <Text style={{color: colors.text}}>Account</Text>
         </TouchableOpacity>
         <TouchableOpacity

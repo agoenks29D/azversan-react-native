@@ -6,12 +6,14 @@ import {UserStackParams} from '@/stack/user.stack';
 
 type Prop = NativeStackScreenProps<UserStackParams, 'Profile'>;
 
-const UserProfileScreen: React.FC<Prop> = ({navigation}) => {
+const UserProfileScreen: React.FC<Prop> = ({route, navigation}) => {
   const {colors} = useTheme();
 
   return (
     <View style={styles.screen}>
-      <Text style={{color: colors.text}}>User Profile Screen</Text>
+      <Text style={{color: colors.text}}>
+        User Profile Screen : {route.params?.id}
+      </Text>
       <View style={styles.navigationWrapper}>
         <TouchableOpacity
           style={styles.navigationButton}
@@ -20,7 +22,11 @@ const UserProfileScreen: React.FC<Prop> = ({navigation}) => {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.navigationButton}
-          onPress={() => navigation.getParent()?.navigate('Home')}>
+          onPress={() =>
+            navigation
+              .getParent()
+              ?.navigate('HomeBottomStack', {screen: 'Home'})
+          }>
           <Text style={{color: colors.text}}>Back to Home</Text>
         </TouchableOpacity>
       </View>
