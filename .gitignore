@@ -1,3 +1,7 @@
+# developer workspace
+notes/
+.env
+
 # OSX
 #
 .DS_Store
